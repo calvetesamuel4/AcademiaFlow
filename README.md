@@ -1,4 +1,4 @@
-## AcademiaFlow
+# AcademiaFlow
 
 Plataforma web para centralizar la gestión académica y la comunicación institucional del Instituto Educativo Nuevo Horizonte.
 

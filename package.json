@@ -1,0 +1,13 @@
+{
+  "name": "academiaflow-plataforma",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Plataforma institucional Instituto Educativo Nuevo Horizonte — React + Express + MySQL",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test"
+  }
+}

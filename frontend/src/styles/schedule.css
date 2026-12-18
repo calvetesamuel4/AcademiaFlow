@@ -1,0 +1,72 @@
+/* =========================== Tabla de horario =========================== */
+.schedule-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 22px; border: 1px solid #385879; background: #14243a; }
+.schedule-grid { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.schedule-grid th { position: sticky; top: 0; background: #234361; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #d7e8fb; padding: 12px 8px; border-bottom: 1px solid #456987; z-index: 1; }
+.schedule-grid th.time-col, .schedule-grid td.time-col { width: 118px; }
+.schedule-grid td { border-bottom: 1px solid var(--color-line); border-right: 1px solid var(--color-line); padding: 6px; height: 78px; vertical-align: top; }
+.schedule-grid td:last-child { border-right: none; }
+.schedule-grid tr:last-child td { border-bottom: none; }
+.schedule-grid td.time-col { background: #1b3552; font-size: 12.5px; color: #aec4dc; vertical-align: middle; text-align: center; }
+.schedule-grid td.time-col strong { display: block; color: #e4efff; font-size: 13px; }
+.schedule-grid td { background: #14243a; border-color: #38506e; }
+
+.break-row td { height: auto; padding: 6px 10px; background: repeating-linear-gradient(-45deg, #203a56, #203a56 8px, #1b314b 8px, #1b314b 16px); font-size: 12.5px; color: #b8cce2; text-align: center; }
+.break-row td svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+
+.slot { position: relative; height: 100%; min-height: 64px; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; font-size: 13px; transition: transform 0.15s var(--ease), box-shadow 0.15s; }
+.slot-filled { background: var(--slot-bg, #eef4ff); border-left: 4px solid var(--slot-color, var(--color-purchase-blue)); }
+.slot-filled .s-subject { font-weight: 600; color: var(--color-graphite); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.slot-filled .s-teacher, .slot-filled .s-room { font-size: 12px; color: var(--color-divider-gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-empty { border: 1.5px dashed #456987; color: #9fc3e5; align-items: center; justify-content: center; }
+.slot-special { background: var(--color-sj-accent-soft); color: var(--color-graphite); align-items: center; justify-content: center; text-align: center; font-weight: 600; font-size: 12.5px; }
+.slot-special { background: #214461; color: #dcecff; }
+.slot-disabled { background: #1a2d45; color: #94aac3; align-items: center; justify-content: center; font-size: 12px; }
+
+.schedule-editable .slot-empty { cursor: pointer; }
+.schedule-editable .slot-empty:hover { border-color: var(--color-line-strong); background: #f3f8fd; color: var(--color-link-blue); }
+.schedule-editable .slot-filled { cursor: pointer; }
+.schedule-editable .slot-filled:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.slot-empty svg { width: 18px; height: 18px; }
+
+/* 44.15 Resaltado visual de conflictos */
+.slot-conflict { box-shadow: inset 0 0 0 2px var(--color-danger); background: #fff1ef !important; }
+.slot-warning { box-shadow: inset 0 0 0 2px var(--color-launch-orange); }
+.slot-authorized { box-shadow: inset 0 0 0 2px var(--color-success); }
+.slot-flag { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-danger); color: var(--color-white); }
+.slot-flag svg { width: 12px; height: 12px; }
+.slot-warning .slot-flag { background: var(--color-launch-orange); }
+.slot-authorized .slot-flag { background: var(--color-success); }
+.slot-proposed { outline: 2px dashed var(--color-purchase-blue); outline-offset: -2px; }
+
+.slot-tooltip { position: absolute; z-index: 30; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 280px; padding: 12px 14px; border-radius: 14px; background: var(--color-graphite); color: var(--color-white); font-size: 12.5px; line-height: 1.45; box-shadow: var(--shadow-pop); pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+.slot:hover .slot-tooltip, .slot:focus-within .slot-tooltip { opacity: 1; }
+.schedule-grid tr:first-child .slot-tooltip, .schedule-grid tbody tr:nth-child(-n+2) .slot-tooltip { bottom: auto; top: calc(100% + 8px); }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--color-divider-gray); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+/* Vista de horario en celular: lista por día */
+.schedule-days { display: none; }
+@media (max-width: 720px) {
+  .schedule-grid { min-width: 760px; }
+  .schedule-scroll.has-mobile { display: none; }
+  .schedule-days { display: flex; flex-direction: column; gap: 14px; }
+  .schedule-day h4 { margin-bottom: 8px; }
+  .schedule-day .slot { min-height: 0; flex-direction: row; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .schedule-day .slot .s-time { font-size: 12px; color: var(--color-steel); width: 92px; flex: none; }
+}
+
+.editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.editor-side { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 1180px) {
+  .editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .editor-side { position: static; }
+}
+
+.hours-bar { display: flex; flex-direction: column; gap: 8px; }
+.hours-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13.5px; align-items: center; }
+.hours-track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--color-polar-white); overflow: hidden; }
+.hours-fill { height: 100%; border-radius: 3px; background: var(--color-purchase-blue); transition: width 0.3s var(--ease); }
+.hours-fill.ok { background: var(--color-battery-green); }
+.hours-fill.over { background: var(--color-danger); }

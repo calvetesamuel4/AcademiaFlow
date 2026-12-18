@@ -1,0 +1,100 @@
+/* =====================================================================
+   Sistema de diseño — Instituto Educativo Nuevo Horizonte
+   Variables base de la especificación con la paleta institucional:
+   blanco, azul, azules claros y azul oscuro para alto contraste.
+   ===================================================================== */
+:root {
+  /* Radios */
+  --radius-3xl: 28px;
+  --radius-3xl-2: 32px;
+  --radius-3xl-3: 36px;
+  --radius-full: 980px;
+  --radius-full-2: 999px;
+  --radius-full-3: 9999px;
+  --radius-cards: 28px;
+  --radius-links: 10px;
+  --radius-pills: 9999px;
+  --radius-badges: 5px;
+  --radius-inputs: 980px;
+  --radius-buttons: 980px;
+  --radius-mediatiles: 28px;
+  --radius-selectorchips: 36px;
+  --radius-field: 14px; /* textareas y selects múltiples */
+
+  /* Superficies (blanco y azul institucional) */
+  --surface-carbon-canvas: #0b1628;
+  --surface-black-media-stage: #050b14;
+  --surface-control-charcoal: #172b46;
+  --surface-white-retail-tile: #16243a;
+  --surface-polar-footer-band: #0a1322;
+
+  /* Paleta */
+  --color-polar-white: #0e1828;
+  --color-absolute-black: #000000;
+  --color-carbon: #0b2a4a;
+  --color-white: #ffffff;
+  --color-graphite: #e7eefc;
+  --color-steel: #8ea5c2;
+  --color-divider-gray: #a3b1c6;
+  --color-control-charcoal: #2a4363;
+  --color-glyph-silver: #b7c7dd;
+  --color-battery-green: #00d959;
+  --color-link-blue: #0b5cad;
+  --color-purchase-blue: #1565c0;        /* azul principal: botones y enlaces */
+  --color-primary-hover: #0d4f9c;
+  --color-launch-orange: #ff791b;
+  --color-new-orange: #b64400;
+  --color-ember-black: #311400;
+
+  /* Institucional y estados */
+  --color-sj-accent: #8ccfff;            /* azul claro: acentos sobre fondos oscuros */
+  --color-sj-accent-soft: #e3f1fd;
+  --color-success: #0a7f3f;
+  --color-success-soft: #e3f8ec;
+  --color-danger: #c4291c;
+  --color-danger-soft: #fdecea;
+  --color-warning: #a65a00;
+  --color-warning-soft: #fff1e0;
+  --color-info: var(--color-purchase-blue);
+  --color-info-soft: #e8f2fe;
+  --color-line: #26364d;
+  --color-line-strong: #38506e;
+
+  /* Tipografía */
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-xs: 12px;
+  --fs-section: 28px;
+  --fs-metric: 32px;
+  --fs-display-metric: 48px;
+  --fs-hero: 64px;
+
+  /* Sombras y ritmo */
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.24);
+  --shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.42);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --max-width: 1200px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --sidebar-w: 264px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --fs-hero: 44px;
+    --fs-display-metric: 38px;
+    --fs-section: 24px;
+    --fs-metric: 28px;
+    --gutter: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --fs-body: 16px;
+    --fs-hero: 36px;
+  }
+}
